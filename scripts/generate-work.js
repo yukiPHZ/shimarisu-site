@@ -45,7 +45,7 @@ function render({slug='',title,description,type,route,lead,body}) {
 <nav class="breadcrumbs" aria-label="パンくず">${crumbs.map((c,i)=>i===crumbs.length-1?`<span>${esc(c.name)}</span>`:`<a href="${new URL(c.item).pathname}">${esc(c.name)}</a><span aria-hidden="true">/</span>`).join('')}</nav>
 <header class="article-hero"><div class="label">不動産会社のための実務ノート</div><h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p></header>
 ${body}
-<aside class="author-note author-note--portrait"><img class="author-photo" src="/images/kikuta.jpg" alt="菊田幸彦" width="64" height="64"><div><h2>執筆・確認：<a href="/about" data-market-cta-id="author_profile" data-market-cta-group="article_author">菊田幸彦</a></h2><p>不動産の実務で使っている手順と、自分で使い続けている小さな道具を紹介しています。</p></div></aside>
+<aside class="author-note author-note--portrait"><img class="author-photo" src="/images/kikuta-author.webp" alt="菊田幸彦" width="64" height="64" loading="lazy" decoding="async"><div><h2>執筆・確認：<a href="/about" data-market-cta-id="author_profile" data-market-cta-group="article_author">菊田幸彦</a></h2><p>不動産の実務で使っている手順と、自分で使い続けている小さな道具を紹介しています。</p></div></aside>
 <section class="article-share" data-article-share aria-label="記事の共有"><span>この記事を共有</span><button type="button">共有</button><span class="article-share-status" data-share-status role="status" aria-live="polite"></span></section>
 ${cta}<p class="work-back">${link('/work/','実務ノートへ戻る','work_hub')} · ${link('/work/tools/','実際に使っている道具','work_tools')}</p>
 </article></main>${footer}</body></html>\n`;

@@ -35,6 +35,8 @@ DAKEは、不動産営業・事務・宅建士等の「実務上の詰まり」�
 - 戸建買取査定の本丸: `public/kaitori/index.html`（`https://shimarisu-fudosan.com/kaitori/`）
 - CSS: `public/css/style.css`
 - 画像: `public/images/`
+  - 表示用の共通画像には WebP を使います。トップは `hero-landscape.webp`、ロゴは `shimarisu-logo.webp`、著者欄は `kikuta-author.webp`、About は `kikuta-profile.webp` を参照します。
+  - 共通OGPは `hero-landscape.png`、Person 構造化データの人物画像は `kikuta.jpg` を参照します。先行4記事の個別画像とOGPは [画像仕様](docs/ARTICLE_IMAGE_SPEC.md) を参照してください。
 - Sitemap生成: `node scripts/generate-sitemap.js`
 - Cloudflare Pages Build output directory: `public`
 - Cloudflare 設定: `wrangler.toml`
