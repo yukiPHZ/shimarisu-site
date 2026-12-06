@@ -1,5 +1,5 @@
 const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const vm=require('node:vm');
-const {articles,tools}=require('./work-content.cjs');const root=path.resolve(__dirname,'../public');
+const {articles,tools,articleImages,collectionImages}=require('./work-content.cjs');const root=path.resolve(__dirname,'../public');
 test('canonical HTML, sitemap, local links and styles resolve',()=>{
  const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
  const files=walk(root);const canonical=[];
@@ -25,6 +25,33 @@ test('14 work pages have unique canonical, metadata, schema and authored practic
  }
  for(const a of articles){assert.ok(a.manual.length>=3);assert.ok(a.check.length>=3);assert.ok(a.related.length>=2);}
  assert.equal(tools.length,11);
+});
+test('generated work pages have responsive images and matching share metadata',()=>{
+ const pages=[
+  ...articles.map(({slug})=>[slug,{directory:`/images/articles/${slug}`,...articleImages[slug]}]),
+  ['',collectionImages.hub],
+  ['tools',collectionImages.tools],
+ ];
+ const origin='https://shimarisu-fudosan.com';
+ for(const [slug,image] of pages){
+  const html=fs.readFileSync(path.join(root,'work',slug,'index.html'),'utf8');
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.equal(graph[0].image,origin+image.directory+'/hero.webp');
+  assert.equal(graph[0]['@type'],slug && slug!=='tools'?'Article':'CollectionPage');
+  assert.ok(html.includes(`property="og:image" content="${origin}${image.directory}/og.jpg"`),slug);
+  assert.match(html,/property="og:image:width" content="1200".*property="og:image:height" content="630"/);
+  const hero=html.match(/<\/section>\s*<figure class="article-figure">\s*(<img[^>]+>)/)[1];
+  assert.ok(hero.includes(`${image.directory}/hero-768.webp 768w, ${image.directory}/hero.webp 1200w`),slug);
+  assert.match(hero,/width="1200" height="675" alt="[^"]+"/);
+  assert.doesNotMatch(hero,/loading="lazy"/);
+  for(const file of ['hero.webp','hero-768.webp','og.jpg']){
+   assert.ok(fs.statSync(path.join(root,image.directory.slice(1),file)).isFile(),slug);
+  }
+  if(image.section){
+   assert.match(html,/<figure class="article-figure article-figure--section">\s*<img [^>]+width="960" height="540" loading="lazy" decoding="async"/);
+   assert.ok(fs.statSync(path.join(root,image.directory.slice(1),'section.webp')).isFile(),slug);
+  }
+ }
 });
 test('static email UI contains no address, secret, token logging or deprecated clipboard',()=>{
  const script=fs.readFileSync(path.join(root,'js/kaitori-email.js'),'utf8');
