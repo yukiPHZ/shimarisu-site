@@ -78,3 +78,7 @@
   Cache-Control: no-transform
 /work/contract-pdf-workflow/
   Cache-Control: no-transform
+/work/email-misdelivery-prevention/
+  Cache-Control: no-transform
+/work/two-month-a4-schedule/
+  Cache-Control: no-transform

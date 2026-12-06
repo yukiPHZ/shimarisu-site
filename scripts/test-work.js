@@ -14,9 +14,9 @@ test('canonical HTML, sitemap, local links and styles resolve',()=>{
   for(const match of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);
  }
  const sitemap=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.deepEqual(canonical.sort(),sitemap.sort());assert.equal(canonical.length,38);
+ assert.deepEqual(canonical.sort(),sitemap.sort());assert.equal(canonical.length,40);
 });
-test('14 work pages have unique canonical, metadata, schema and authored practical content',()=>{
+test('16 work pages have unique canonical, metadata, schema and authored practical content',()=>{
  const pages=['','tools',...articles.map(a=>a.slug)];const canonical=new Set();
  for(const slug of pages){const h=fs.readFileSync(path.join(root,'work',slug,'index.html'),'utf8');const url=h.match(/rel="canonical" href="([^"]+)"/)[1];assert.ok(!canonical.has(url));canonical.add(url);
   assert.match(h,/<meta name="description" content="[^"]+"/);assert.match(h,/<meta property="og:image"/);
@@ -64,5 +64,5 @@ test('profile permits exactly canonical work paths and fixed event aliases',()=>
  for(const route of ['shimarisu_work_home','shimarisu_work_tools',...articles.map(a=>a.route)])assert.ok(p.aliases.route_ids.includes(route),route);
  for(const alias of [...tools.map(t=>'tool_'+t.id),'kaitori_email_reveal','kaitori_email_copy','kaitori_email_open'])assert.ok(p.aliases.cta_ids.includes(alias),alias);
  assert.ok(p.aliases.route_ids.includes('shimarisu_kaitori'));assert.ok(p.allowed_events.includes('view_item'));assert.ok(p.production_path_policy.values.includes('/kaitori/'));
- assert.equal(p.production_path_policy.mode,'exact');assert.equal(p.production_path_policy.values.filter(p=>p.startsWith('/work/')).length,14);
+ assert.equal(p.production_path_policy.mode,'exact');assert.equal(p.production_path_policy.values.filter(p=>p.startsWith('/work/')).length,16);
 });

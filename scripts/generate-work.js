@@ -46,10 +46,11 @@ function renderFigure({directory,alt,caption}, isSection = false) {
 }
 
 function articleBody(article, image, tool, toolBody) {
+ const toolHeading = tool ? `${tool.name}を使う場合` : article.shimarisu ? 'しまりすくん v2.0 を使う場合' : '必要なところだけ、道具を使う';
  const sections = [
   ['organize','先に整理すること',ul(article.organize)],
   ['manual','手元の道具でも進められる手順',ol(article.manual)],
-  ['tools',tool ? `${tool.name}を使う場合` : '必要なところだけ、道具を使う',toolBody],
+  ['tools',toolHeading,toolBody],
   ['check','使った後に確認すること',ul(article.check)],
   ['caution','注意しておきたいこと',`<p>${esc(article.caution)}</p>`],
   ['related','この作業に近い次の記事',related(article.related)],
@@ -97,7 +98,8 @@ ${cta}<p class="work-back">${link('/work/','実務ノートへ戻る','work_hub'
 }
 for (const a of articles) {
  const t=tools.find(t=>t.id===a.tool);
- const toolBody=ol(a.use)+(t?`<p>${toolLink(t)}</p><p class="work-small">${esc(t.platform)}。${esc(t.storage)}</p>`:`<ul class="article-list">${['pdf_overview_rename','pdf_split_select','pdf_merge','pdf_compress','dake_send'].map(id=>`<li>${toolLink(tools.find(t=>t.id===id))}</li>`).join('')}</ul>`);
+ const shimarisuBody=a.shimarisu?`<p><a href="https://shimarisu.dakeapp.com/" target="_blank" rel="noopener">しまりすくん v2.0（SHIMARISU_v2）の詳細を見る</a></p><p class="work-small">${esc(a.shimarisu.note)}</p>`:'';
+ const toolBody=ol(a.use)+(t?`<p>${toolLink(t)}</p><p class="work-small">${esc(t.platform)}。${esc(t.storage)}</p>`:shimarisuBody||`<ul class="article-list">${['pdf_overview_rename','pdf_split_select','pdf_merge','pdf_compress','dake_send'].map(id=>`<li>${toolLink(tools.find(t=>t.id===id))}</li>`).join('')}</ul>`);
  const image={directory:`/images/articles/${a.slug}`,...articleImages[a.slug]};
  const summary=`<section class="article-summary" aria-label="先に結論"><p>${esc(a.answer)}</p></section>`;
  render({...a,type:'work_article',lead:a.scene,image,summary,body:articleBody(a,image,t,toolBody)});
@@ -113,4 +115,4 @@ for (const {file,html} of preparedPages) {
  const output = html.replace(/\n/g,newline);
  if (current !== output) fs.writeFileSync(file,output);
 }
-console.log('Generated 14 work pages.');
+console.log(`Generated ${preparedPages.length} work pages.`);

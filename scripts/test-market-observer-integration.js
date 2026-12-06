@@ -34,7 +34,7 @@ const vacantArticleFiles = [
 ];
 
 test("all canonical pages install consent-safe Market Observer runtime", () => {
-  assert.equal(htmlFiles.length, 39);
+  assert.equal(htmlFiles.length, 41);
   for (const file of htmlFiles) {
     const html = read(file);
     assert.match(html, /<body data-market-page="[a-z0-9_]+" data-market-content-type="[a-z0-9_]+">/, file);
@@ -72,7 +72,7 @@ test("all local links and assets resolve inside public", () => {
   assert.deepEqual(missing, []);
 });
 
-test("38 indexable canonical routes stay aligned with sitemap", () => {
+test("40 indexable canonical routes stay aligned with sitemap", () => {
   const canonicalUrls = htmlFiles.filter((file) => !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(read(file))).map((file) => {
     const match = read(file).match(/<link rel="canonical" href="([^"]+)"/);
     assert.ok(match, file);
@@ -81,7 +81,7 @@ test("38 indexable canonical routes stay aligned with sitemap", () => {
   const sitemapUrls = [...fs.readFileSync(path.join(publicRoot, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((match) => match[1])
     .sort();
-  assert.equal(new Set(canonicalUrls).size, 38);
+  assert.equal(new Set(canonicalUrls).size, 40);
   assert.deepEqual(canonicalUrls, sitemapUrls);
 });
 
@@ -126,10 +126,10 @@ test("only approved CTA aliases are installed", () => {
   const combined = htmlFiles.map(read).join("\n");
   const ids = [...combined.matchAll(/data-market-cta-id="([a-z0-9_]+)"/g)].map((match) => match[1]);
   assert.deepEqual(new Set(ids), new Set(['author_profile','personal_site','kaitori_contact','kaitori_footer','kaitori_email_open',...require('./work-content.cjs').tools.map(t=>'tool_'+t.id),'work_related','work_hub','work_tools']));
-  assert.equal(ids.filter((id) => id === "author_profile").length, 31);
+  assert.equal(ids.filter((id) => id === "author_profile").length, 33);
   assert.equal(ids.filter((id) => id === "personal_site").length, 1);
   assert.equal(ids.filter((id) => id === "kaitori_contact").length, 1);
-  assert.equal(ids.filter((id) => id === "kaitori_footer").length, 39);
+  assert.equal(ids.filter((id) => id === "kaitori_footer").length, 41);
 });
 
 test("share integration emits only fixed success aliases", () => {
