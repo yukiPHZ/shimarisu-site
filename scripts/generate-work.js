@@ -66,7 +66,7 @@ function articleBody(article, image, tool, toolBody) {
  )).join('');
 }
 
-function render({slug='',title,description,type,route,lead,image,summary,body}) {
+function render({slug='',title,searchTitle,description,type,route,lead,image,summary,body}) {
  requireImages(image,['hero.webp','hero-768.webp','og.jpg']);
  const canonicalImage = origin+image.directory+'/hero.webp';
  const url=origin+`/work/${slug?slug+'/':''}`;
@@ -78,7 +78,7 @@ function render({slug='',title,description,type,route,lead,image,summary,body}) 
  ]};
  const html=`<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}｜しまりす不動産</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
+<title>${esc(searchTitle ?? title + "｜しまりす不動産")}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow"><meta property="og:type" content="${type==='work_article'?'article':'website'}"><meta property="og:site_name" content="しまりす不動産"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}${image.directory}/og.jpg">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(image.alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/work.css"><link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#f8f6ef">
