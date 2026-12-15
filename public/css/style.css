@@ -618,6 +618,7 @@ p {
   text-underline-offset: 3px;
 }
 
+.article-inline-link,
 .article-list a {
   color: #3f5f99;
   text-decoration: underline;

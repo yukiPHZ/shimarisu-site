@@ -51,6 +51,7 @@ function articleBody(article, image, tool, toolBody) {
   ['organize','先に整理すること',ul(article.organize)],
   ['manual','手元の道具でも進められる手順',ol(article.manual)],
   ['tools',toolHeading,toolBody],
+  ...(article.afterToolSections ?? []),
   ['check','使った後に確認すること',ul(article.check)],
   ['caution','注意しておきたいこと',`<p>${esc(article.caution)}</p>`],
   ['related','この作業に近い次の記事',related(article.related)],
