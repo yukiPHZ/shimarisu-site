@@ -4,13 +4,15 @@ const {tools,articles,articleImages,collectionImages} = require('./work-content.
 const root = path.resolve(__dirname,'../public');
 const origin = 'https://shimarisu-fudosan.com';
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// [[slug|label]] renders one internal work link; all surrounding text stays escaped.
+const inline = s => esc(s).replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, (_,slug,label)=>`<a href="/work/${slug}/">${label}</a>`);
 const baseline = fs.readFileSync(path.join(root,'used-house/boundary-marker/index.html'),'utf8').replace(/\r\n/g,'\n');
 const header = baseline.match(/<header><div class="wrap header-inner">[\s\S]*?<\/header>/)[0];
 const footer = baseline.match(/<footer>[\s\S]*?<\/footer>/)[0];
 const author = JSON.parse(baseline.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'][0].author;
 const link = (url,label,id='work_related') => `<a href="${url}" data-market-cta-id="${id}" data-market-cta-group="work">${esc(label)}</a>`;
 const ul = items => `<ul class="article-list">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-const ol = items => `<ol class="work-steps">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+const ol = items => `<ol class="work-steps">${items.map(x=>`<li>${inline(x)}</li>`).join('')}</ol>`;
 const section = (h,body) => `<section class="article-section"><h2>${esc(h)}</h2>${body}</section>`;
 const toolLink = t => link(t.url,`${t.name}の詳細を見る`,`tool_${t.id}`);
 const related = slugs => `<div class="related-list">${slugs.map(slug=>{const a=articles.find(a=>a.slug===slug); return link(`/work/${slug}/`,a.title);}).join('')}</div>`;
