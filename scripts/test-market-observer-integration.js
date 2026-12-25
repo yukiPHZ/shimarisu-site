@@ -125,7 +125,7 @@ test("vacant-house cluster links quietly to the single kaitori canonical", () =>
 test("only approved CTA aliases are installed", () => {
   const combined = htmlFiles.map(read).join("\n");
   const ids = [...combined.matchAll(/data-market-cta-id="([a-z0-9_]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(new Set(ids), new Set(['author_profile','personal_site','kaitori_contact','kaitori_footer','kaitori_email_open',...require('./work-content.cjs').tools.map(t=>'tool_'+t.id),'work_related','work_hub','work_tools']));
+  assert.deepEqual(new Set(ids), new Set(['author_profile','personal_site','kaitori_contact','kaitori_footer','kaitori_email_open',...require('./work-content.cjs').tools.map(t=>'tool_'+t.id),'work_related','work_hub','work_tools','shimarisu_v2_lp']));
   assert.equal(ids.filter((id) => id === "author_profile").length, 33);
   assert.equal(ids.filter((id) => id === "personal_site").length, 1);
   assert.equal(ids.filter((id) => id === "kaitori_contact").length, 1);

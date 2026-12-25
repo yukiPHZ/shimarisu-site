@@ -15,6 +15,7 @@
     "preview_host_patterns", "preview_validation", "allowed_events", "aliases", "destination_hosts",
     "page_title_alias", "measurement_id_placeholder", "campaign_policy", "referrer_policy", "_notice",
     "use_start_contract", "excluded_routes", "transport_policy", "measurement_id", "privacy_contract", "route_contracts",
+    "canonical_page_location",
   ]);
   const GOOGLE_CONFIG_KEYS = new Set([
     "send_page_view", "allow_google_signals", "allow_ad_personalization_signals",
@@ -168,10 +169,17 @@
     return path;
   }
 
+  function canonicalPagePath(profile) {
+    const pathname = getWindow().location.pathname;
+    return asArray(profile.production_path_policy?.values).find((path) => path === pathname) || "";
+  }
+
   function sanitizedLocation() {
     const currentWindow = getWindow();
     if (!currentWindow || !currentWindow.location || currentWindow.location.protocol === "file:") return "";
-    const path = normalizePath(currentWindow.location.pathname || "/");
+    const path = state.profile?.canonical_page_location === true
+      ? canonicalPagePath(state.profile)
+      : normalizePath(currentWindow.location.pathname || "/");
     if (!path) return "";
     const origin = currentWindow.location.origin || "";
     return origin && origin !== "null" ? `${origin}${path}` : "";
@@ -290,6 +298,7 @@
     if (!path) return false;
     if (asArray(profile.excluded_routes).some((route) => path === normalizePath(route) || path.startsWith(normalizePath(route).replace(/\/$/, "") + "/"))) return false;
     const policy = profile.production_path_policy || {};
+    if (policy.mode === "exact" && profile.canonical_page_location === true) return Boolean(canonicalPagePath(profile));
     const values = asArray(policy.values).map((item) => normalizePath(item)).filter(Boolean);
     if (policy.mode === "exact") return values.includes(path);
     if (policy.mode === "prefix") return values.some((prefix) => path.startsWith(prefix));
@@ -354,7 +363,7 @@
     const schemaProject = runtimeSchema.projects && runtimeSchema.projects[profile.project_id];
     if (!schemaProject) reasons.push("profile_project_missing_from_runtime_schema");
     if (schemaProject) {
-      for (const key of ["surface", "page_title_alias", "campaign_policy", "referrer_policy"]) {
+      for (const key of ["surface", "page_title_alias", "campaign_policy", "referrer_policy", "canonical_page_location"]) {
         if (schemaProject[key] !== profile[key]) reasons.push(`profile_${key}_mismatch`);
       }
       for (const key of ["production_origins", "production_path_prefixes", "preview_host_patterns", "preview_validation", "allowed_events", "destination_hosts"]) {
