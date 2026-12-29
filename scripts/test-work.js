@@ -14,7 +14,7 @@ test('canonical HTML, sitemap, local links and styles resolve',()=>{
   for(const match of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);
  }
  const sitemap=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
- assert.deepEqual(canonical.sort(),sitemap.sort());assert.equal(canonical.length,40);
+ assert.deepEqual(canonical.sort(),sitemap.sort());assert.equal(canonical.length,41);
 });
 test('16 work pages have unique canonical, metadata, schema and authored practical content',()=>{
  const pages=['','tools',...articles.map(a=>a.slug)];const canonical=new Set();

@@ -21,6 +21,8 @@
   Cache-Control: no-transform
 /used-house/development-history/
   Cache-Control: no-transform
+/used-house/drainage/
+  Cache-Control: no-transform
 /used-house/encroachment/
   Cache-Control: no-transform
 /used-house/extension-unregistered/
