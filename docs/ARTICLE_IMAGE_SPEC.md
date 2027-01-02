@@ -92,7 +92,7 @@ Social Video Studioの `registry/videos.json` で `shimarisu_fudosan` の編集�
 
 写真風の8点には、組み込みImageGenで作成した架空の場面を使用した。人物が写る場面は、自転車を押す中年の住人、庭先をしゃがんで見る人、空き家を訪ねた年配者に分けた。ほかの5点は人物のいない現地風景とした。制度の整理図5点と本文模式図6点は、写真とは別に、本文の用語と位置関係が正確に読めるように作図した。
 
-- 前面道路の図は、中心線から両側に2mを取る一般例を示す。後退範囲の異なる条件や中心線の扱いは、図の説明と所在地の資料を参照する。 [甲府市の2項道路の説明](https://www.city.kofu.lg.jp/k078/p003279.html) · [佐倉市の指定道路の確認](https://www.city.sakura.lg.jp/soshiki/kenchikushidoka/oshirase/3275.html)
+- 前面道路の図は、中心線から両側に2mを取る一般例を示す。後退範囲の異なる条件や中心線の扱いは、図の説明と所在地の資料を参照する。 [甲府市の2項道路の説明](https://www.city.kofu.lg.jp/k078/p003279.html) · [佐倉市の指定道路の確認](https://www.city.sakura.lg.jp/soshiki/kenchikushidoka/114/3275.html)
 - 境界標の図は現地の目印と線の関係を示す。個別の状況は資料や専門家への確認につなげる。 [法務省の土地の境界トラブル防止](https://www.moj.go.jp/MINJI/minji03.html) · [大津地方法務局の筆界保全標](https://houmukyoku.moj.go.jp/otsu/content/001364533.pdf)
 - 擁壁の図は水抜き穴・ひび割れ・はらみの見え方を示す。 [国土交通省の宅地擁壁資料](https://www.mlit.go.jp/toshi/toshi_tobou_tk_000069.html)
 - 空家の区分と固定資産税の図は、状態の区分、勧告、課税の確認を分けて扱う。 [国土交通省の空家法解説](https://www.mlit.go.jp/jutakukentiku/house/akiya-taisaku/articles/2024020105.html)
